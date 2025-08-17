@@ -52,6 +52,7 @@ module.exports = AFRAME.registerSystem('physics', {
    */
   async init() {
     var data = this.data;
+    console.log({data, that: this})
 
     // If true, show wireframes around physics bodies.
     this.debug = data.debug;

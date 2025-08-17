@@ -21,6 +21,7 @@ var Body = {
    * parsing the elements geometry.
    */
   init: function () {
+    console.log("inittttting", this.data);
     this.system = this.el.sceneEl.systems.physics;
 
     if (this.el.sceneEl.hasLoaded) {
@@ -37,7 +38,7 @@ var Body = {
   initBody: function () {
     var el = this.el,
         data = this.data;
-
+    console.log({data}, data.shape);
     var obj = this.el.object3D;
     var pos = obj.position;
     var quat = obj.quaternion;
@@ -58,7 +59,9 @@ var Body = {
     // Reference: https://github.com/mrdoob/three.js/blob/master/src/core/Object3D.js#L511-L541
     // Potential fix: https://github.com/mrdoob/three.js/pull/7019
     this.el.object3D.updateMatrixWorld(true);
-
+    console.log("p0", data);
+    console.log(data.shape.toUpperCase());
+    console.log("p1");
     if(data.shape !== 'none') {
       var options = data.shape === 'auto' ? undefined : AFRAME.utils.extend({}, this.data, {
         type: mesh2shape.Type[data.shape.toUpperCase()]
